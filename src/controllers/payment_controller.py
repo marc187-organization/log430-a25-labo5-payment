@@ -22,7 +22,7 @@ def add_payment(request):
         return {"payment_id": result}
     else:
         return {"error": str(result)}
-    
+
 def process_payment(payment_id, credit_card_data):
     """ Process payment with given ID, notify store_manager sytem that the order is paid """
     # S'il s'agissait d'une véritable API de paiement, nous enverrions les données de la carte de crédit à un payment gateway (ex. Stripe, Paypal) pour effectuer le paiement. Cela pourrait se trouver dans un microservice distinct.
@@ -38,8 +38,14 @@ def process_payment(payment_id, credit_card_data):
         "is_paid": update_result["is_paid"]
     }
 
+    response = requests.put(
+        "http://api-gateway:8080/store-api/orders",
+        json=result,
+        headers={'Content-Type': 'application/json'}
+    )
+
     return result
-    
+
 def _process_credit_card_payment(payment_data):
     """ Placeholder method for simulated credit card payment """
     print(payment_data.get('cardNumber'))
