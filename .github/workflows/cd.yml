@@ -1,9 +1,7 @@
 name: Deploy (Self-Hosted)
 
 on:
-  workflow_run:
-    workflows: ["CI"]
-    types: [completed]
+    push:
 
 concurrency:
   group: deploy-${{ github.ref }}
