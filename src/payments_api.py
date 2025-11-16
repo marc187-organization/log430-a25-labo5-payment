@@ -15,7 +15,7 @@ app = Flask(__name__)
 logger = Logger.get_instance("payments")
 
 registry = HandlerRegistry()
-registry.register(StockDecreasedHandler())
+# registry.register(StockDecreasedHandler()) # Disabled to use the outbox pattern on store_manager
 
 consumer_service = OrderEventConsumer(
     bootstrap_servers=config.KAFKA_HOST,
